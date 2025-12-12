@@ -1,0 +1,81 @@
+ body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.calculator {
+    border: 1px solid #999;
+    border-radius: 10px;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    background-color: #12130ee8; /* Dark background */
+    padding: 15px;
+}
+
+.calculator-screen {
+    width: 100%;
+    height: 80px;
+    background-color: #0b47ee54;
+    color: white;
+    text-align: right;
+    padding: 15px;
+    font-size: 3rem;
+    border: none;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.calculator-keys {
+    display: grid;
+    /* 4 equal columns */
+    grid-template-columns: repeat(4, 1fr); 
+    grid-gap: 10px;
+}
+
+.calculator-keys button {
+    height: 70px;
+    border: none;
+    border-radius: 35px; /* Makes buttons circular/rounded */
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: white;
+}
+
+/* Number and Decimal Buttons (Light Gray) */
+.calculator-keys button[value]:not(.operator):not(.function) {
+    background-color: #505050; 
+}
+.calculator-keys button[value]:not(.operator):not(.function):hover {
+    background-color: #6d6d6d;
+}
+
+/* Function Buttons (AC, +/-, %) (Darker Gray) */
+.function {
+    background-color: #800000; 
+    color: white;
+}
+.function:hover {
+    background-color: #633d3dde;
+}
+
+/* Operator Buttons (+, -, *, /) (Orange) */
+.operator {
+    background-color: #050231; 
+}
+.operator:hover {
+    background-color: #4446c05b;
+}
+
+/* Special Button: Zero (Spans 2 columns) */
+.zero-button {
+    grid-column: span 2;
+    text-align: left;
+    padding-left: 30px;
+}
